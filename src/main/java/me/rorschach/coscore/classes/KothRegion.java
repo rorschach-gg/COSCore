@@ -17,7 +17,6 @@ import java.util.List;
 
 public class KothRegion {
 
-    private final String id;
     private final int x1;
     private final int x2;
     private final int z1;
@@ -39,8 +38,7 @@ public class KothRegion {
 
     BossBar bossbar = Bukkit.createBossBar("KoTH Capture Progress", BarColor.RED, BarStyle.SOLID);
 
-    public KothRegion(String name, int x_1, int z_1, int x_2, int z_2, World w, String display, int capture) {
-        id = name;
+    public KothRegion(int x_1, int z_1, int x_2, int z_2, World w, String display, int capture) {
         x1 = Math.min(x_1, x_2);
         x2 = Math.max(x_1, x_2);
         z1 = Math.min(z_1, z_2);
@@ -165,10 +163,6 @@ public class KothRegion {
             expiry.cancel();
             announcer.cancel();
         }
-    }
-
-    public boolean isActive() {
-        return active;
     }
 
     public World getWorld() {

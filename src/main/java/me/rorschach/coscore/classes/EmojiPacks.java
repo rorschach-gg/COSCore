@@ -10,28 +10,24 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 public class EmojiPacks {
-    private String packName;
+    private final String packName;
     private Permission permission;
-    private LinkedHashMap<String, List<String>> emojis;
-
-    public EmojiPacks(YamlConfiguration config) {
-        if (config.getString("permission") != null) permission = new Permission(config.getString("permission"));
-        ConfigurationSection section = config.getConfigurationSection("emojis");
-        List<String> emojiList = new ArrayList<>(section.getKeys(false));
-        emojis = new LinkedHashMap<>();
-        for (String e : emojiList) {
-            emojis.put(e, config.getStringList("emojis." + e));
-        }
-
-    }
+    private final LinkedHashMap<String, List<String>> emojis = new LinkedHashMap<>();
 
     public EmojiPacks(YamlConfiguration config, String name) {
-        if (config.getString("permission") != null) permission = new Permission(config.getString("permission"));
+
+        String permissionString = config.getString("permission");
+        if (permissionString != null) permission = new Permission(permissionString);
         ConfigurationSection section = config.getConfigurationSection("emojis");
-        List<String> emojiList = new ArrayList<>(section.getKeys(false));
-        emojis = new LinkedHashMap<>();
-        for (String e : emojiList) {
-            emojis.put(e, config.getStringList("emojis." + e));
+        List<String> emojiList = null;
+        if (section != null) {
+            emojiList = new ArrayList<>(section.getKeys(false));
+        }
+
+        if (emojiList != null) {
+            for (String e : emojiList) {
+                emojis.put(e, config.getStringList("emojis." + e));
+            }
         }
         packName = name;
 

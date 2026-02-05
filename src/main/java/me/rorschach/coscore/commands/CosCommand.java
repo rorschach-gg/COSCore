@@ -40,12 +40,11 @@ public class CosCommand implements CommandExecutor, TabExecutor {
 
             }
             if (args[0].equalsIgnoreCase("item")) {
-                if (!(sender instanceof Player)) {
+                if (!(sender instanceof Player p)) {
                     sender.sendMessage(Utils.parseColors("&cOnly players can use this command!"));
                     return true;
                 }
 
-                Player p = (Player) sender;
                 ItemStack skin = new ItemStack(Material.PAPER);
                 ItemMeta skinMeta = skin.getItemMeta();
                 skinMeta.setDisplayName(Utils.parseColors("&7Steel Sword Skin"));

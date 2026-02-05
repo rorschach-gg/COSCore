@@ -14,9 +14,9 @@ public class Utils {
             String replaceSharp = hexCode.replace('#', 'x');
 
             char[] ch = replaceSharp.toCharArray();
-            StringBuilder builder = new StringBuilder("");
+            StringBuilder builder = new StringBuilder();
             for (char c : ch) {
-                builder.append("&" + c);
+                builder.append("&").append(c);
             }
 
             message = message.replace(hexCode, builder.toString());

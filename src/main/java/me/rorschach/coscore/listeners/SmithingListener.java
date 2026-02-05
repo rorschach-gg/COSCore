@@ -22,9 +22,7 @@ public class SmithingListener implements Listener {
 
                 ItemMeta swordMeta = sword.getItemMeta();
                 CustomModelDataComponent model = swordMeta.getCustomModelDataComponent();
-                if (model != null) {
-                    model.setStrings(List.of(Keys.STEEL_SWORD.getKey()));
-                }
+                model.setStrings(List.of(Keys.STEEL_SWORD.getKey()));
 
                 swordMeta.setCustomModelDataComponent(model);
 

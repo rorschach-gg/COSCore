@@ -91,9 +91,9 @@ public class EmojisCommand implements CommandExecutor, TabExecutor {
 
     public TextComponent emojiComponent(String e, List<String> t) {
         TextComponent comp = new TextComponent(e);
-        String lore = "";
+        StringBuilder lore = new StringBuilder();
         for (String i : t) {
-            lore += "\n:" + i + ":";
+            lore.append("\n:").append(i).append(":");
         }
         comp.setClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, e));
         comp.setHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, new ComponentBuilder(Utils.parseColors("&f" + e + "&7" + lore)).create()));

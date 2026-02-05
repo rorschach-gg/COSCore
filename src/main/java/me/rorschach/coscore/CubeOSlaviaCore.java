@@ -20,6 +20,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public final class CubeOSlaviaCore extends JavaPlugin {
 
@@ -38,9 +39,10 @@ public final class CubeOSlaviaCore extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new MoveListener(), this);
         getServer().getPluginManager().registerEvents(new JoinListener(), this);
         getServer().getPluginManager().registerEvents(new SmithingListener(), this);
-        getCommand("cos").setExecutor(new CosCommand());
-        getCommand("emojis").setExecutor(new EmojisCommand());
-        getCommand("koth").setExecutor(new KothCommand());
+
+        Objects.requireNonNull(getCommand("cos")).setExecutor(new CosCommand());
+        Objects.requireNonNull(getCommand("emojis")).setExecutor(new EmojisCommand());
+        Objects.requireNonNull(getCommand("koth")).setExecutor(new KothCommand());
         CosConfig.getInstance().load();
         registerCustomRecipe();
 

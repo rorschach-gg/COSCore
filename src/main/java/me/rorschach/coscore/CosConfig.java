@@ -22,7 +22,6 @@ public class CosConfig {
     private YamlConfiguration kothConfig;
     private List<EmojiPacks> packs;
     private LinkedHashMap<String, EmojiPacks> map;
-    private final List<KothRegion> kothRegions = new ArrayList<>();
     private final HashMap<Integer, KothRegion> timeMap = new HashMap<>();
     private final ArrayList<JoinData> joinMsg = new ArrayList<>();
     private String defaultJoinMsg;
@@ -53,14 +52,16 @@ public class CosConfig {
 
 
         ConfigurationSection jm = config.getConfigurationSection("join-message");
-        for (String k : jm.getKeys(false)) {
-            if (k.equalsIgnoreCase("default")) {
-                defaultJoinMsg = jm.getString("default.message");
+        if (jm != null) {
+            for (String k : jm.getKeys(false)) {
+                if (k.equalsIgnoreCase("default")) {
+                    defaultJoinMsg = jm.getString("default.message");
 
-            } else {
-                int p = jm.getInt(k + ".priority");
-                Permission permis = new Permission("cos.joinmsg." + k, "", PermissionDefault.FALSE);
-                lj.put(p, new JoinData(permis, jm.getString(k + ".message")));
+                } else {
+                    int p = jm.getInt(k + ".priority");
+                    Permission permis = new Permission("cos.joinmsg." + k, "", PermissionDefault.FALSE);
+                    lj.put(p, new JoinData(permis, jm.getString(k + ".message")));
+                }
             }
         }
 
@@ -96,28 +97,32 @@ public class CosConfig {
         List<String> kothList = new ArrayList<>(kothConfig.getKeys(false));
 
         for (String i : kothList) {
-            List<Integer> coords = kothConfig.getIntegerList(i + ".region");
-            KothRegion k = new KothRegion(
-                    i,
-                    coords.get(0),
-                    coords.get(1),
-                    coords.get(2),
-                    coords.get(3),
-                    Bukkit.getServer().getWorld(kothConfig.getString(i + ".world")),
-                    kothConfig.getString(i + ".display-name"),
-                    kothConfig.getInt(i + ".capture-time")
-            );
+            String worldName = kothConfig.getString(i + ".world");
+            if (worldName != null) {
 
-            for (String c : kothConfig.getStringList(i + ".rewards")) {
-                k.addCommand(c);
+                List<Integer> coords = kothConfig.getIntegerList(i + ".region");
+                KothRegion k = new KothRegion(
+                        coords.get(0),
+                        coords.get(1),
+                        coords.get(2),
+                        coords.get(3),
+                        Bukkit.getServer().getWorld(worldName),
+                        kothConfig.getString(i + ".display-name"),
+                        kothConfig.getInt(i + ".capture-time")
+                );
+
+                for (String c : kothConfig.getStringList(i + ".rewards")) {
+                    k.addCommand(c);
+                }
+
+                for (int t : kothConfig.getIntegerList(i + ".timings")) {
+                    if (t == 0) timeMap.put(23, k);
+                    else timeMap.put(t - 1, k);
+                }
+                CubeOSlaviaCore.getInstance().getLogger().info(Utils.parseColors("Koth " + i + " loaded"));
+
             }
 
-            for (int t : kothConfig.getIntegerList(i + ".timings")) {
-                if (t == 0) timeMap.put(23, k);
-                else timeMap.put(t - 1, k);
-            }
-            kothRegions.add(k);
-            CubeOSlaviaCore.getInstance().getLogger().info(Utils.parseColors("Koth " + i + " loaded"));
         }
 
     }
