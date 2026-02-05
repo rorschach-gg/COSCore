@@ -1,0 +1,35 @@
+Red:
+  display-name: "Red Temple"
+  # region: [x1, z1, x2, z2]
+  world: "svastara"
+  region: [ 1256, -1332, 1266, -1322 ]
+  # capture time in seconds
+  capture-time: 300
+  timings: [ 11, 17, 22 ]
+  rewards:
+    - "crate key give [player] drevni"
+    - "crate key give [player] vote"
+
+Blue:
+  display-name: "Blue Temple"
+  # region: [x1, z1, x2, z2]
+  world: "svastara"
+  region: [ 1320, -1448, 1328, -1440 ]
+  # capture time in seconds
+  capture-time: 300
+  timings: [ 11, 17, 22 ]
+  rewards:
+    - "crate key give [player] drevni"
+    - "crate key give [player] vote"
+
+Green:
+  display-name: "Green Temple"
+  # region: [x1, z1, x2, z2]
+  world: "svastara"
+  region: [ 1320, -1214, 1328, -1206 ]
+  # capture time in seconds
+  capture-time: 300
+  timings: [ 11, 17, 22 ]
+  rewards:
+    - "crate key give [player] drevni"
+    - "crate key give [player] vote"

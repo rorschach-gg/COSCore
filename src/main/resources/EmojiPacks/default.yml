@@ -1,0 +1,5 @@
+emojis:
+  😀: [ "grinning", "grinning_face" ],
+  😭: [ "sob", "cry" ],
+  💀: [ "skull", "skeleton" ]
+

@@ -1,0 +1,18 @@
+join-message:
+  default:
+    message: ""
+  vip:
+    message: "[+] [player] asd asd"
+    priority: 1
+
+  mvp:
+    message: "[+] [player] asd asd"
+    priority: 2
+
+  omega:
+    message: "[+] [player] asd asd"
+    priority: 3
+
+  divine:
+    message: "[+] [player] asd asd"
+    priority: 4

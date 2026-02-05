@@ -1,0 +1,19 @@
+name: Cube-O-Slavia
+version: '1.0'
+main: me.rorschach.coscore.CubeOSlaviaCore
+api-version: '1.21'
+softdepend: [ ProtocolLib ]
+commands:
+  cos:
+    description: "Displays all available commands"
+    usage: "Usage: /cos"
+    permission: cos.command.cos
+    permission-message: "You do not have permission to run this command"
+
+  emojis:
+    description: "Displays all chat emojis"
+    usage: "Usage: /emojis"
+
+  koth:
+    description: "Koth"
+    usage: "Usage /koth start"
